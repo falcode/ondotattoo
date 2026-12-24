@@ -21,7 +21,7 @@
             <span>
               <p>Puedes visitarnos en el estudio o contactarnos a través de Instagram <a
                   :href="business.instagram" target="_blank">@ondotattoo</a> o WhatsApp <a
-                  :href="business.whatsapp" target="_blank" rel="noopener">{{ business.phoneLabel }}</a></p>
+                  :href="business.whatsapp" target="_blank" rel="noopener">{{ business.whatsappLabel }}</a></p>
               <p>Una vez que nos contactes, por favor incluye:</p>
               <ul class="mb-4">
                 <li>Una descripción clara de tu idea para el tatuaje (zona a tatuar, tamaño aproximado en cm).</li>
@@ -92,8 +92,8 @@
             <span>
               <p>¿Te sientes espontáneo?</p>
               <p>Aceptamos walk-ins todos los días y se atienden por orden de llegada.</p>
-              <p>La manera más rápida de consultar disponibilidad para el mismo día es llamándonos o enviando un mensaje
-                por WhatsApp <a :href="business.whatsapp" target="_blank" rel="noopener">{{ business.phoneLabel }}</a></p>
+              <p>La manera más rápida de consultar disponibilidad para el mismo día es llamándonos al <a :href="`tel:${business.phone}`">{{ business.phoneLabel }}</a> o enviando un mensaje
+                por WhatsApp <a :href="business.whatsapp" target="_blank" rel="noopener">{{ business.whatsappLabel }}</a></p>
             </span>
           </div>
 
