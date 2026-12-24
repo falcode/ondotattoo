@@ -69,7 +69,7 @@
           <div class="flex flex-col">
             <h2>HOW LONG DOES A TATTOO TAKE TO HEAL?</h2>
             <span>
-              <p>It takes two to three weeks to “heal”, but the skin needs several months to regenerate completely.</p>
+              <p>Surface healing takes between 3 and 5 weeks, but the skin needs several months to regenerate completely.</p>
             </span>
           </div>
 

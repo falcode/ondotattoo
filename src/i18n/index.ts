@@ -4,6 +4,9 @@ export type Locale = "es" | "en";
 export const pages = {
   home: { es: "/", en: "/en" },
   care: { es: "/cuidados", en: "/en/aftercare" },
+  notice: { es: "/aviso-legal", en: "/en/legal-notice" },
+  privacy: { es: "/privacidad", en: "/en/privacy" },
+  cookies: { es: "/cookies", en: "/en/cookies" },
 } as const;
 
 export type PageKey = keyof typeof pages;
@@ -22,7 +25,11 @@ export const ui = {
     hours: "HORARIOS",
     closed: "Cerrado",
     days: ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"],
-    legal: ["Términos y condiciones", "Política de privacidad", "Política de cookies"],
+    legal: { notice: "Términos y aviso legal", privacy: "Política de privacidad", cookies: "Política de cookies" },
+    loadMap: "Cargar el mapa",
+    mapNotice: "Al cargarlo, Google recibirá tu dirección IP y podrá usar cookies.",
+    mapMore: "Más información",
+    openMaps: "Abrir en Google Maps",
     follow: "SÍGUENOS",
     contact: "CONTACTO",
     phone: "Teléfono",
@@ -42,7 +49,11 @@ export const ui = {
     hours: "OPENING HOURS",
     closed: "Closed",
     days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-    legal: ["Terms and conditions", "Privacy policy", "Cookie policy"],
+    legal: { notice: "Terms and legal notice", privacy: "Privacy policy", cookies: "Cookie policy" },
+    loadMap: "Load the map",
+    mapNotice: "If you load it, Google will receive your IP address and may use cookies.",
+    mapMore: "More information",
+    openMaps: "Open in Google Maps",
     follow: "FOLLOW US",
     contact: "CONTACT",
     phone: "Phone",

@@ -82,7 +82,7 @@
           <div class="flex flex-col">
             <h2>¿CUÁNTO TIEMPO TARDA EN CURARSE UN TATUAJE?</h2>
             <span>
-              <p>Tarda entre dos y tres semanas en “curarse”, pero la piel necesita varios meses para regenerarse por
+              <p>La cicatrización superficial lleva entre 3 y 5 semanas, pero la piel necesita varios meses para regenerarse por
                 completo.</p>
             </span>
           </div>

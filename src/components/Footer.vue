@@ -22,10 +22,10 @@
           <li v-for="(h, i) in openingHours" :key="h.schema">{{ t.days[i] }}: {{ h.opens ? `${h.opens}–${h.closes}` : t.closed }}</li>
         </ul>
       </div>
-      <div>
+      <div v-if="showLegal">
         <h2 class="font-bold">LEGAL</h2>
         <ul>
-          <li v-for="item in t.legal" :key="item"><a>{{ item }}</a></li>
+          <li v-for="(label, key) in t.legal" :key="key"><a :href="pages[key][locale]">{{ label }}</a></li>
         </ul>
       </div>
       <div>
@@ -69,6 +69,7 @@
 <script setup lang="ts">
 import { CircleChevronUp } from 'lucide-vue-next';
 import { business, openingHours } from '../data/business';
+import { showLegal } from '../data/legal';
 import { ui, pages, type Locale } from "../i18n";
 
 const props = withDefaults(defineProps<{ locale?: Locale }>(), { locale: "es" });
