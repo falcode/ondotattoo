@@ -8,10 +8,12 @@
         más
         importante: que cicatrice bien para que luzca como merece. No es complicado, solo hay que seguir unas cuantas
         reglas básicas.</p>
-      <CircleChevronDown class="text-[#c2c2c2] w-8 h-8 cursor-pointer" @click="scrollDown()" />
+      <a href="#heal" aria-label="Ver los cuidados">
+        <CircleChevronDown class="text-[#c2c2c2] w-8 h-8" />
+      </a>
     </div>
 
-    <div id="heal" ref="healRef" class="relative z-50 flex bg-zinc-900">
+    <div id="heal" class="relative z-50 flex bg-zinc-900">
       <div class="flex flex-col md:flex-row max-w-7xl m-auto px-10 py-16 gap-6">
         <!-- COLUMN 1 -->
         <div class="flex flex-col gap-6">
@@ -31,7 +33,7 @@
                 de cocina dando toquecitos, nada de frotar ni usar la toalla del baño.</p>
 
               <h3 class="text-lg font-bold text-white mt-4 mb-2">4. Crema, pero sin montar una piscina encima</h3>
-              <p>Aplica una capa fina con la crema hidratante para tattoos que te aconsejo tu tatuador. Lo justo para
+              <p>Aplica una capa fina con la crema hidratante para tattoos que te aconsejó tu tatuador. Lo justo para
                 que la piel respire y se cure. Antes de que empiece a pelar, durante el pelado y al menos dos días más.
               </p>
 
@@ -91,18 +93,5 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
 import { CircleChevronDown } from 'lucide-vue-next';
-
-const healRef = ref<HTMLElement | null>(null);
-const scrollDown = () => {
-  if (healRef.value) {
-    healRef.value.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start'
-    });
-  }
-};
 </script>
-
-<style scoped></style>

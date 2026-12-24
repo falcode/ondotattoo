@@ -1,5 +1,15 @@
 @import "tailwindcss";
 
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
 html, body {
     background-color: #18181b;
 }
@@ -14,7 +24,7 @@ h3 {
     letter-spacing: 1px;
 }
 
-h1 {
+h1, .section-title {
     font-size: 2rem;
     font-weight: 400;
     letter-spacing: 13px;
@@ -27,6 +37,10 @@ h2 {
     font-weight: 400;
     margin-bottom: 8px;
     color: rgb(194, 194, 194);
+}
+
+.section-title {
+    margin-bottom: 0;
 }
 
 p, li {
@@ -46,7 +60,7 @@ li {
 
 /* Tablets */
 @media (min-width: 768px) {
-    h1 {
+    h1, .section-title {
         font-size: 3rem;
     }
     
@@ -57,11 +71,17 @@ li {
 
 /* Desktops */
 @media (min-width: 1024px) {
-    h1 {
+    h1, .section-title {
         font-size: 4rem;
     }
     
     p, li {
         font-size: 16px;
     }
+}
+
+.hero-tagline {
+    color: white;
+    text-align: center;
+    text-transform: uppercase;
 }
