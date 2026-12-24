@@ -1,102 +1,96 @@
 ---
-import Navbar from "../components/Navbar.vue";
-import LastWork from "../components/LastWork.vue";
-import Info from "../components/Info.vue";
-import Location from "../components/Location.vue";
-import Footer from "../components/Footer.vue";
-import ParallaxVideo from "../components/ParallaxVideo.vue";
+import "@fontsource/bebas-neue/latin-400.css";
 import "../styles/global.css";
+import Navbar from "../components/Navbar.vue";
+import Footer from "../components/Footer.vue";
+import { studioSchema, websiteSchema } from "../data/schema";
+import { pages, ui, type Locale, type PageKey } from "../i18n";
 
-const videos = [
-  {
-    src: "/assets/ondo1.mov",
-    id: "1",
-    isFullscreen: true,
-  },
-  {
-    src: "/assets/ondo2.mov",
-    id: "2",
-    isFullscreen: false,
-  },
-  {
-    src: "/assets/ondo3.mov",
-    id: "3",
-    isFullscreen: false,
-  },
-  {
-    src: "/assets/ondo1.mov",
-    id: "4",
-    isFullscreen: true,
-  },
-];
+interface Props {
+  title: string;
+  description: string;
+  locale?: Locale;
+  /** Página equivalente en los dos idiomas; sin ella no se declara hreflang. */
+  page?: PageKey;
+  /** Datos estructurados propios de la página, además de los del estudio. */
+  schema?: object[];
+  /** Nombre base del póster del vídeo de cabecera, para precargarlo. */
+  heroPoster?: string;
+  noindex?: boolean;
+}
+
+const { title, description, locale = "es", page, schema = [], heroPoster, noindex = false } = Astro.props;
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const canonical = new URL(path, Astro.site).href;
+const t = ui[locale];
+const url = (l: Locale) => new URL(pages[page!][l], Astro.site).href;
+const image = new URL("/og-cover.jpg", Astro.site).href;
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [studioSchema, websiteSchema, ...schema],
+});
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={locale}>
   <head>
-    <!-- SEO Básico -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="¿Buscas un tattoo en Barcelona? Descubre el mejor estudio de tatuajes en Barcelona. Diseños únicos, artistas expertos y calidad garantizada. ¡Reserva tu cita ahora!"
-    />
-    <title>
-      Ondo Tattoo Barcelona – Estudio de Tatuajes Profesional en el Centro
-    </title>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {
+      noindex ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <meta name="robots" content="max-image-preview:large" />
+          <link rel="canonical" href={canonical} />
+          {page && (
+            <>
+              <link rel="alternate" hreflang="es" href={url("es")} />
+              <link rel="alternate" hreflang="en" href={url("en")} />
+              <link rel="alternate" hreflang="x-default" href={url("es")} />
+            </>
+          )}
+        </>
+      )
+    }
 
-    <!-- Open Graph para Facebook y otros -->
-    <meta
-      property="og:title"
-      content="Ondo Tattoo: Tattoo Barcelona | Tatuajes Barcelona"
-    />
-    <meta
-      property="og:description"
-      content="¿Buscas un tattoo en Barcelona? Descubre el mejor estudio de tatuajes en Barcelona. Diseños únicos, artistas expertos y calidad garantizada. ¡Reserva tu cita ahora!"
-    />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://ondotattoo.com" />
-    <meta
-      property="og:image"
-      content="https://ondotattoo.com/images/og-cover.jpg"
-    />
-
-    <!-- Twitter Card -->
+    <meta property="og:site_name" content="Ondo Tattoo Barcelona" />
+    <meta property="og:locale" content={t.ogLocale} />
+    <meta property="og:locale:alternate" content={ui[locale === "es" ? "en" : "es"].ogLocale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="Ondo Tattoo: Tattoo Barcelona | Tatuajes Barcelona"
-    />
-    <meta
-      name="twitter:description"
-      content="¿Buscas un tattoo en Barcelona? Descubre el mejor estudio de tatuajes en Barcelona. Diseños únicos, artistas expertos y calidad garantizada. ¡Reserva tu cita ahora!"
-    />
-    <meta
-      name="twitter:image"
-      content="https://ondotattoo.com/images/og-cover.jpg"
-    />
 
-    <!-- Favicon & Tipografías -->
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Abel&family=Bebas+Neue&family=Work+Sans:ital,wght@0,342;1,342&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#18181b" />
 
-    <!-- Astro -->
-    <meta name="generator" content={Astro.generator} />
+    {
+      heroPoster && (
+        <>
+          <link rel="preload" as="image" href={`/assets/${heroPoster}-movil.webp`} media="(max-width: 767px)" fetchpriority="high" />
+          <link rel="preload" as="image" href={`/assets/${heroPoster}.webp`} media="(min-width: 768px)" fetchpriority="high" />
+        </>
+      )
+    }
+
+    <script type="application/ld+json" is:inline set:html={jsonLd} />
   </head>
-  <body>
-    <Navbar />
-    <ParallaxVideo client:load videos={videos} />
-    <Info />
-    <LastWork />
-    <!--<Artists/>-->
-    <Location />
-    <Footer client:load />
-    <slot />
+  <body id="inicio">
+    <Navbar locale={locale} page={page} />
+    <main>
+      <slot />
+    </main>
+    <Footer locale={locale} />
   </body>
 </html>
 

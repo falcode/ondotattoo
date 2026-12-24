@@ -1,0 +1,71 @@
+---
+import { Picture } from "astro:assets";
+import { business } from "../data/business";
+import { ui, type Locale } from "../i18n";
+import japones from "../assets/trabajos/tatuaje-japones-pecho-brazos.png";
+import geisha from "../assets/trabajos/tatuaje-geisha-manga.png";
+import ojoGrabado from "../assets/trabajos/tatuaje-ojo-grabado-brazo.png";
+import pajaro from "../assets/trabajos/tatuaje-pajaro-realista.png";
+import botanico from "../assets/trabajos/tatuaje-botanico-pierna.png";
+import ojoAbstracto from "../assets/trabajos/tatuaje-ojo-abstracto-mano.jpg";
+import calavera from "../assets/trabajos/tatuaje-calavera-serpiente-antebrazo.jpg";
+import retratos from "../assets/trabajos/tatuaje-retratos-realistas-antebrazo.png";
+import gatos from "../assets/trabajos/tatuaje-gatos-brazo.png";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "es" } = Astro.props;
+const t = ui[locale];
+
+const works = [
+  { image: japones, alt: { es: "Tatuaje japonés en negro en pecho y brazos", en: "Black Japanese tattoo across the chest and arms" }, url: "https://www.instagram.com/p/DHmCwUcuGyU/" },
+  { image: geisha, alt: { es: "Manga de estilo japonés con una geisha y flores", en: "Japanese-style sleeve with a geisha and flowers" }, url: "https://www.instagram.com/p/DHUB68mudlV" },
+  { image: ojoGrabado, alt: { es: "Tatuaje de un ojo con líneas de estilo grabado en el brazo", en: "Engraving-style line tattoo of an eye on the arm" }, url: "https://www.instagram.com/p/DGsbbYNIgnt/" },
+  { image: pajaro, alt: { es: "Tatuaje realista de un pájaro sobre una rama", en: "Realistic tattoo of a bird on a branch" }, url: "https://www.instagram.com/p/DGDG0r4IHxf/" },
+  { image: botanico, alt: { es: "Tatuaje botánico con pájaros y plantas en la pierna y la cadera", en: "Botanical tattoo with birds and plants on the leg and hip" }, url: "https://www.instagram.com/p/DC7N4unumsx/" },
+  { image: ojoAbstracto, alt: { es: "Tatuaje abstracto de un ojo en la mano", en: "Abstract tattoo of an eye on the hand" }, url: "https://www.instagram.com/p/DD-E2LDOuAD" },
+  { image: calavera, alt: { es: "Tatuaje de una calavera con una serpiente en el antebrazo", en: "Tattoo of a skull with a snake on the forearm" }, url: "https://www.instagram.com/p/DEp-rc9OOeJ" },
+  { image: retratos, alt: { es: "Tatuaje realista con retratos de dos raperos en el antebrazo", en: "Realistic portraits of two rappers on the forearm" }, url: "https://www.instagram.com/p/DDuwHzEuIBj" },
+  { image: gatos, alt: { es: "Tatuaje en negro y gris de dos gatos en el brazo", en: "Black and grey tattoo of two cats on the arm" }, url: "https://www.instagram.com/p/DBq0Picqwq7" },
+];
+---
+
+<section id="section-2">
+  <div class="relative bg-transparent h-[50vh] w-full flex flex-col justify-center items-center">
+    <h2 class="section-title">{t.lastWorkTitle}</h2>
+  </div>
+
+  <div class="relative z-50 bg-zinc-900 w-full p-5 md:p-10 flex flex-col justify-between">
+    <p class="text-center max-w-[720px] mx-auto px-4 pt-6">{t.lastWorkIntro}</p>
+    <div class="max-w-[960px] w-full m-auto grid grid-cols-1 md:grid-cols-3 gap-4">
+      {
+        works.map((work) => (
+          <div class="flex flex-col items-center p-4">
+            <a href={work.url} target="_blank" rel="noopener" class="block w-full">
+              <Picture
+                src={work.image}
+                alt={work.alt[locale]}
+                formats={["webp"]}
+                fallbackFormat="jpg"
+                widths={[320, 640, 960]}
+                sizes="(max-width: 767px) calc(100vw - 72px), 277px"
+                loading="lazy"
+                class="w-full h-auto aspect-[4/5] object-cover object-center"
+              />
+            </a>
+          </div>
+        ))
+      }
+    </div>
+    <a
+      href={business.instagram}
+      target="_blank"
+      rel="noopener"
+      class="mx-auto text-2xl mt-0 mb-5 border-2 border-white text-white hover:text-zinc-900 px-4 py-2 hover:bg-white"
+    >
+      {t.followInstagram}
+    </a>
+  </div>
+</section>

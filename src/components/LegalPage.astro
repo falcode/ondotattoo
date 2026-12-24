@@ -1,0 +1,58 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { legalDocs, legalReady, type LegalKey } from "../data/legal";
+import type { Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+  doc: LegalKey;
+}
+
+const { locale, doc } = Astro.props;
+const { title, description, updated, sections } = legalDocs[locale][doc];
+---
+
+<Layout
+  title={`${title} | Ondo Tattoo`}
+  description={description}
+  locale={locale}
+  page={doc}
+  noindex={!legalReady}
+>
+  <article class="legal max-w-3xl mx-auto px-6 pt-36 pb-16">
+    <h1>{title}</h1>
+    <p>{updated}</p>
+    {
+      sections.map((section) => (
+        <section class="mt-8">
+          <h2>{section.title}</h2>
+          {section.body.map((block) =>
+            Array.isArray(block) ? (
+              <ul class="mb-4">
+                {block.map((item) => <li set:html={item} />)}
+              </ul>
+            ) : (
+              <p set:html={block} />
+            )
+          )}
+        </section>
+      ))
+    }
+  </article>
+</Layout>
+
+<style is:global>
+  .legal h1 {
+    font-size: 2.25rem;
+    letter-spacing: 3px;
+    text-align: left;
+    margin-bottom: 8px;
+  }
+  .legal a {
+    font: inherit;
+    text-decoration: underline;
+  }
+  .legal li {
+    margin-bottom: 8px;
+  }
+</style>

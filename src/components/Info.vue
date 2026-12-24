@@ -2,16 +2,17 @@
   <section id="section-1">
     <div class="relative bg-transparent h-screen w-full flex flex-col justify-center items-center">
       <h1 class="text-center font-bold flex flex-col md:flex-row gap-4 mb-4 md:mb-0">
-        <span>ONDO</span>
-        <span>TATTOO</span>
+        <span>ONDO</span>{{ " " }}
+        <span>TATTOO</span>{{ " " }}
         <span>BCN</span>
       </h1>
-      <a href="https://maps.app.goo.gl/gLEj5FQRwAHTJ26y6" target="_blank">
-        <p class="mt-2 text-lg">CARRER DELS MORABOS 24 BARCELONA SPAIN</p>
+      <p class="hero-tagline">Estudio de tatuajes en Barcelona</p>
+      <a :href="business.maps" target="_blank">
+        <p class="mt-2 mx-4 text-lg text-center">{{ address }}</p>
       </a>
     </div>
 
-    <div ref="infoRef" class="relative z-50 flex bg-zinc-900">
+    <div class="relative z-50 flex bg-zinc-900">
       <div class="flex flex-col md:flex-row max-w-7xl m-auto px-10 py-16 gap-6">
         <!-- COLUMN 1 -->
         <div class="flex flex-col gap-6">
@@ -19,8 +20,8 @@
             <h2>EL PRIMER PASO</h2>
             <span>
               <p>Puedes visitarnos en el estudio o contactarnos a través de Instagram <a
-                  href="https://www.instagram.com/ondotattoo/" target="_blank">@ondotattoo</a> o WhatsApp <a
-                  href="tel:+34696708951">+34 696 708 951</a></p>
+                  :href="business.instagram" target="_blank">@ondotattoo</a> o WhatsApp <a
+                  :href="business.whatsapp" target="_blank" rel="noopener">{{ business.whatsappLabel }}</a></p>
               <p>Una vez que nos contactes, por favor incluye:</p>
               <ul class="mb-4">
                 <li>Una descripción clara de tu idea para el tatuaje (zona a tatuar, tamaño aproximado en cm).</li>
@@ -57,9 +58,9 @@
             <span>
               <p>Cada estilo de tatuaje puede requerir cuidados específicos. Te entregaremos una tarjeta con
                 instrucciones personalizadas después de tu sesión.</p>
-              <p>Pero lo básico para todas las tatuajes es no exponer la zona tatuada al sol, evitar la inmersión en
-                agua (piscina, mar, etc.) y no ir a saunas durante minimo de dos 2 semanas.</p>
-              <p><a href="/cuidados">Mas info aquí</a></p>
+              <p>Pero lo básico para todos los tatuajes es no exponer la zona tatuada al sol, evitar la inmersión en
+                agua (piscina, mar, etc.) y no ir a saunas durante un mínimo de 2 semanas.</p>
+              <p><a href="/cuidados">Guía completa para curar tu tatuaje</a></p>
             </span>
           </div>
         </div>
@@ -69,19 +70,19 @@
           <div class="flex flex-col">
             <h2>¿DUELE?</h2>
             <span>
-              <p>Sí! Tatuarse duele. Pero el dolor es muy tolerable y varía mucho de persona a persona. Depende de la
+              <p>¡Sí! Tatuarse duele. Pero el dolor es muy tolerable y varía mucho de persona a persona. Depende de la
                 zona
                 del cuerpo, del tamaño y del nivel de detalle del diseño.</p>
               <p>Dicho esto, tu cerebro libera endorfinas cuando siente dolor y a tu cuerpo le encantan las endorfinas.
                 Así
-                que sí, duele… pero puede que te guste un poco y seguro que lo vás a repitir.</p>
+                que sí, duele… pero puede que te guste un poco y seguro que lo vas a repetir.</p>
             </span>
           </div>
 
           <div class="flex flex-col">
             <h2>¿CUÁNTO TIEMPO TARDA EN CURARSE UN TATUAJE?</h2>
             <span>
-              <p>Tarda entre dos y tres semanas en “curarse”, pero la piel necesita varios meses para regenerarse por
+              <p>La cicatrización superficial lleva entre 3 y 5 semanas, pero la piel necesita varios meses para regenerarse por
                 completo.</p>
             </span>
           </div>
@@ -91,15 +92,15 @@
             <span>
               <p>¿Te sientes espontáneo?</p>
               <p>Aceptamos walk-ins todos los días y se atienden por orden de llegada.</p>
-              <p>La manera más rápida de consultar disponibilidad para el mismo día es llamándonos o enviando un mensaje
-                por WhatsApp <a href="tel:+34696708951">+34 696 708 951</a></p>
+              <p>La manera más rápida de consultar disponibilidad para el mismo día es llamándonos al <a :href="`tel:${business.phone}`">{{ business.phoneLabel }}</a> o enviando un mensaje
+                por WhatsApp <a :href="business.whatsapp" target="_blank" rel="noopener">{{ business.whatsappLabel }}</a></p>
             </span>
           </div>
 
           <div class="flex flex-col">
             <h2>¿OFRECEN CITAS PRIVADAS FUERA DEL ESTUDIO O EN VIAJE?</h2>
             <span>
-              <p>¡Sí, lo hacemos! Escribe un email a: <a href="mailto:ondotattoo@gmail.com">ondotattoo@gmail.com</a></p>
+              <p>¡Sí, lo hacemos! Escribe un email a: <a :href="`mailto:${business.email}`">{{ business.email }}</a></p>
               <p>Con el asunto: Solicitud tattoo privado</p>
             </span>
           </div>
@@ -110,9 +111,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { business } from "../data/business";
 
-const infoRef = ref<HTMLElement | null>(null);
+const address = `${business.street}, ${business.postalCode} ${business.city}`.toUpperCase();
 </script>
 
 <style scoped></style>

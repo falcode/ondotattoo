@@ -1,8 +1,14 @@
 <template>
-  <template v-for="video in props.videos">
+  <template v-for="(video, index) in props.videos" :key="video.id">
     <div :id="`video-${video.id}`"
-      :class="`parallax-video-container ${video.isFullscreen ? 'parallax-video-container-fullscreen' : ''}`">
-      <video :id="`player-${video.id}`" :src="video.src" :autoplay="true" :loop="true" :muted="true" playsinline
+      :class="`parallax-video-container ${video.isFullscreen ? 'parallax-video-container-fullscreen' : ''}`"
+      :style="index === 0 ? undefined : { transform: 'translate3d(0, -100%, 0)' }">
+      <picture>
+        <source media="(max-width: 767px)" :srcset="`/assets/${video.name}-movil.webp`">
+        <img :src="`/assets/${video.name}.webp`" alt="" class="parallax-video"
+          :loading="index === 0 ? 'eager' : 'lazy'">
+      </picture>
+      <video :id="`player-${video.id}`" loop muted playsinline preload="none" aria-hidden="true"
         class="parallax-video"></video>
     </div>
   </template>
@@ -12,14 +18,45 @@
 import { onMounted, onUnmounted } from 'vue'
 
 interface Video {
-  src: string;
+  /** Nombre base en /assets: {name}.mp4, {name}-movil.mp4 y sus pósteres .webp */
+  name: string;
   id: string;
   isFullscreen: boolean;
 }
 
-const props = defineProps < {
+const props = defineProps<{
   videos: Video[]
-} > ();
+}>();
+
+let observer: IntersectionObserver | undefined;
+
+// Cada vídeo se descarga y se reproduce solo cuando su sección está a la vista.
+const observeSections = () => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const suffix = window.matchMedia('(max-width: 767px)').matches ? '-movil' : '';
+
+  observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const id = entry.target.id.replace('section-', '');
+      const video = props.videos.find((v) => v.id === id);
+      const player = document.getElementById(`player-${id}`) as HTMLVideoElement | null;
+      if (!video || !player) return;
+
+      if (entry.isIntersecting) {
+        if (!player.src) player.src = `/assets/${video.name}${suffix}.mp4`;
+        player.muted = true;
+        player.play().catch(() => {});
+      } else {
+        player.pause();
+      }
+    });
+  });
+
+  props.videos.forEach((video) => {
+    const section = document.getElementById(`section-${video.id}`);
+    if (section) observer!.observe(section);
+  });
+};
 
 const handleScroll = () => {
 
@@ -49,10 +86,13 @@ const handleScroll = () => {
 
 onMounted(() => {
   window.addEventListener('scroll', handleScroll, { passive: true });
+  handleScroll();
+  observeSections();
 });
 
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll);
+  observer?.disconnect();
 });
 </script>
 

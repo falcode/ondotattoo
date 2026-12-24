@@ -1,0 +1,12 @@
+---
+import LegalPage from "../../components/LegalPage.astro";
+import { legalPaths } from "../../data/legal";
+
+export function getStaticPaths() {
+  return legalPaths("en");
+}
+
+const { key } = Astro.props;
+---
+
+<LegalPage locale="en" doc={key} />

@@ -1,90 +1,19 @@
 ---
-import Navbar from "../../components/Navbar.vue";
-import Footer from "../../components/Footer.vue";
+import Layout from "../../layouts/Layout.astro";
 import ParallaxVideo from "../../components/ParallaxVideo.vue";
 import Heal from "../../components/Heal.vue";
-import "../../styles/global.css";
-const videos = [
-  {
-    src: "/assets/ondo1.mov",
-    id: "1",
-    isFullscreen: false,
-  },
-];
+import { breadcrumbSchema } from "../../data/schema";
+
+const videos = [{ name: "estudio", id: "1", isFullscreen: false }];
 ---
 
-<!doctype html>
-<html lang="es">
-  <head>
-    <!-- SEO Básico -->
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Guía completa para curar tu tatuaje correctamente. Cuidados post-tatuaje paso a paso para una cicatrización perfecta. Consejos profesionales de Ondo Tattoo Barcelona."
-    />
-    <title>
-      Cuidados del Tatuaje - Cómo Curar tu Tattoo | Ondo Tattoo Barcelona
-    </title>
-
-    <!-- Open Graph para Facebook y otros -->
-    <meta
-      property="og:title"
-      content="Cuidados del Tatuaje - Cómo Curar tu Tattoo | Ondo Tattoo Barcelona"
-    />
-    <meta
-      property="og:description"
-      content="Guía completa para curar tu tatuaje correctamente. 10 pasos esenciales para una cicatrización perfecta. Consejos profesionales de expertos tatuadores en Barcelona."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://ondotattoo.com/cuidados" />
-    <meta
-      property="og:image"
-      content="https://ondotattoo.com/images/og-cover.jpg"
-    />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="Cuidados del Tatuaje - Cómo Curar tu Tattoo | Ondo Tattoo Barcelona"
-    />
-    <meta
-      name="twitter:description"
-      content="Guía completa para curar tu tatuaje correctamente. 10 pasos esenciales para una cicatrización perfecta. Consejos profesionales de expertos tatuadores en Barcelona."
-    />
-    <meta
-      name="twitter:image"
-      content="https://ondotattoo.com/images/og-cover.jpg"
-    />
-
-    <!-- Favicon & Tipografías -->
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Abel&family=Bebas+Neue&family=Work+Sans:ital,wght@0,342;1,342&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- Astro -->
-    <meta name="generator" content={Astro.generator} />
-  </head>
-  <body>
-    <Navbar />
-    <ParallaxVideo client:load videos={videos} />
-    <Heal client:load />
-    <Footer client:load />
-    <slot />
-    <slot />
-  </body>
-</html>
-
-<style>
-  html,
-  body {
-    margin: 0;
-    width: 100%;
-    height: 100%;
-  }
-</style>
+<Layout
+  title="Cómo curar un tatuaje: cuidados paso a paso | Ondo Tattoo"
+  description="Cómo curar un tatuaje recién hecho en 10 pasos: limpieza, crema, sol, piscina, deporte y cuándo avisar. Guía de cuidados de Ondo Tattoo Barcelona."
+  page="care"
+  heroPoster="estudio"
+  schema={[breadcrumbSchema({ name: "Inicio", path: "/" }, "Cuidados del tatuaje", "/cuidados")]}
+>
+  <ParallaxVideo client:load videos={videos} />
+  <Heal />
+</Layout>
