@@ -40,14 +40,14 @@ export const websiteSchema = {
   "@id": `${SITE_URL}/#web`,
   url: `${SITE_URL}/`,
   name: business.name,
-  inLanguage: "es",
+  inLanguage: ["es", "en"],
   publisher: { "@id": studioId },
 };
 
-export const breadcrumbSchema = (name: string, path: string) => ({
+export const breadcrumbSchema = (home: { name: string; path: string }, name: string, path: string) => ({
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Inicio", item: `${SITE_URL}/` },
+    { "@type": "ListItem", position: 1, name: home.name, item: `${SITE_URL}${home.path}` },
     { "@type": "ListItem", position: 2, name, item: `${SITE_URL}${path}` },
   ],
 });

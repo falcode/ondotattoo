@@ -10,8 +10,9 @@ const videos = [{ name: "estudio", id: "1", isFullscreen: false }];
 <Layout
   title="Cómo curar un tatuaje: cuidados paso a paso | Ondo Tattoo"
   description="Cómo curar un tatuaje recién hecho en 10 pasos: limpieza, crema, sol, piscina, deporte y cuándo avisar. Guía de cuidados de Ondo Tattoo Barcelona."
+  page="care"
   heroPoster="estudio"
-  schema={[breadcrumbSchema("Cuidados del tatuaje", "/cuidados")]}
+  schema={[breadcrumbSchema({ name: "Inicio", path: "/" }, "Cuidados del tatuaje", "/cuidados")]}
 >
   <ParallaxVideo client:load videos={videos} />
   <Heal />

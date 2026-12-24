@@ -1,0 +1,27 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ParallaxVideo from "../../components/ParallaxVideo.vue";
+import Info from "../../components/en/Info.vue";
+import LastWork from "../../components/LastWork.astro";
+import Location from "../../components/Location.vue";
+
+// El id de cada vídeo corresponde al de la sección (section-N) que acompaña.
+const videos = [
+  { name: "estudio", id: "1", isFullscreen: true },
+  { name: "escaparate", id: "2", isFullscreen: false },
+  { name: "estudio", id: "4", isFullscreen: true },
+];
+---
+
+<Layout
+  locale="en"
+  title="Tattoo studio in Barcelona | Ondo Tattoo"
+  description="Ondo Tattoo, a tattoo studio in Barcelona near Plaça d'Espanya. Japanese, blackwork, realism and botanical. Get a quote on WhatsApp or just walk in."
+  page="home"
+  heroPoster="estudio"
+>
+  <ParallaxVideo client:load videos={videos} />
+  <Info />
+  <LastWork locale="en" />
+  <Location locale="en" />
+</Layout>

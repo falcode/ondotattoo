@@ -1,13 +1,13 @@
 <template>
   <footer class="relative grid justify-items-center bg-zinc-900">
     <div class="pt-4">
-      <a href="#inicio" aria-label="Volver arriba">
+      <a href="#inicio" :aria-label="t.backToTop">
         <CircleChevronUp class="text-[#c2c2c2] w-8 h-8" />
       </a>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-[40px] max-w-[1200px] mx-auto md:px-[80px] py-[4%]">
       <div>
-        <h2 class="font-bold">LOCALIZACIÓN</h2>
+        <h2 class="font-bold" style="text-transform: uppercase">{{ t.location }}</h2>
         <ul>
           <li>
             <a :href="business.maps" target="_blank">
@@ -17,21 +17,19 @@
         </ul>
       </div>
       <div>
-        <h2 class="font-bold">HORARIOS</h2>
+        <h2 class="font-bold">{{ t.hours }}</h2>
         <ul>
-          <li v-for="h in openingHours" :key="h.day">{{ h.day }}: {{ h.opens ? `${h.opens}–${h.closes}` : "Cerrado" }}</li>
+          <li v-for="(h, i) in openingHours" :key="h.schema">{{ t.days[i] }}: {{ h.opens ? `${h.opens}–${h.closes}` : t.closed }}</li>
         </ul>
       </div>
       <div>
         <h2 class="font-bold">LEGAL</h2>
         <ul>
-          <li><a>Términos y condiciones</a></li>
-          <li><a>Política de privacidad</a></li>
-          <li><a>Política de cookies</a></li>
+          <li v-for="item in t.legal" :key="item"><a>{{ item }}</a></li>
         </ul>
       </div>
       <div>
-        <h2 class="font-bold">SÍGUENOS</h2>
+        <h2 class="font-bold">{{ t.follow }}</h2>
         <div class="inline-flex space-x-4">
           <a :href="business.instagram" rel="noopener" class="w-8 h-8 flex" target="_blank">
             <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -50,16 +48,16 @@
         </div>
       </div>
       <div>
-        <h2 class="font-bold">CONTACTO</h2>
+        <h2 class="font-bold">{{ t.contact }}</h2>
         <ul>
-          <li>Teléfono: <a :href="`tel:${business.phone}`">{{ business.phoneLabel }}</a></li>
+          <li>{{ t.phone }}: <a :href="`tel:${business.phone}`">{{ business.phoneLabel }}</a></li>
           <li>Email: <a :href="`mailto:${business.email}`">{{ business.email }}</a></li>
         </ul>
       </div>
       <div>
-        <h2 class="font-bold">¿CÓMO CUIDO MI NUEVO TATUAJE?</h2>
+        <h2 class="font-bold">{{ t.careTitle }}</h2>
         <ul>
-          <li><a href="/cuidados">Cómo curar tu tatuaje</a></li>
+          <li><a :href="pages.care[locale]">{{ t.careLink }}</a></li>
         </ul>
       </div>
     </div>
@@ -71,6 +69,10 @@
 <script setup lang="ts">
 import { CircleChevronUp } from 'lucide-vue-next';
 import { business, openingHours } from '../data/business';
+import { ui, pages, type Locale } from "../i18n";
+
+const props = withDefaults(defineProps<{ locale?: Locale }>(), { locale: "es" });
+const t = ui[props.locale];
 </script>
 <style scoped>
 li {

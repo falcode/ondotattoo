@@ -20,18 +20,17 @@ export const business = {
   geo: { latitude: 41.3709918, longitude: 2.1490837 },
 };
 
-// `schema` es el nombre del día en schema.org; sin `opens` significa cerrado.
+// De lunes a domingo. `schema` es el nombre del día en schema.org; sin `opens` significa cerrado.
 export const openingHours: {
-  day: string;
   schema: string;
   opens?: string;
   closes?: string;
 }[] = [
-  { day: "Lunes", schema: "Monday" },
-  { day: "Martes", schema: "Tuesday", opens: "11:00", closes: "20:00" },
-  { day: "Miércoles", schema: "Wednesday", opens: "11:00", closes: "20:00" },
-  { day: "Jueves", schema: "Thursday", opens: "11:00", closes: "20:00" },
-  { day: "Viernes", schema: "Friday", opens: "11:00", closes: "20:00" },
-  { day: "Sábado", schema: "Saturday", opens: "11:00", closes: "20:00" },
-  { day: "Domingo", schema: "Sunday" },
+  { schema: "Monday" },
+  { schema: "Tuesday", opens: "11:00", closes: "20:00" },
+  { schema: "Wednesday", opens: "11:00", closes: "20:00" },
+  { schema: "Thursday", opens: "11:00", closes: "20:00" },
+  { schema: "Friday", opens: "11:00", closes: "20:00" },
+  { schema: "Saturday", opens: "11:00", closes: "20:00" },
+  { schema: "Sunday" },
 ];
